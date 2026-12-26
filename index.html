@@ -9873,5 +9873,43 @@ Python</pre>
       </div>
     </div>
   </div>
+
+  <!-- 建議改用新版的提示：同一次瀏覽只顯示一次，不影響正在進行的課堂 -->
+  <style>
+    .move-notice { margin: auto; width: min(92vw, 520px); max-height: 90vh; overflow-y: auto; box-sizing: border-box; padding: 28px; border: 1px solid var(--border-color); border-radius: 18px; background: var(--bg-card); color: var(--text-primary); box-shadow: var(--shadow); font-size: 16px; line-height: 1.7; }
+    .move-notice::backdrop { background: rgba(0, 0, 0, 0.55); }
+    .move-notice h2 { margin: 0 0 12px; font-size: 20px; line-height: 1.4; }
+    .move-notice p { margin: 0 0 12px; }
+    .move-notice ul { margin: 0 0 20px; padding: 12px 16px 12px 34px; border-radius: 12px; background: var(--bg-input); color: var(--text-secondary); font-size: 15px; }
+    .move-notice-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .move-notice-actions a, .move-notice-actions button { flex: 1 1 190px; min-height: 46px; box-sizing: border-box; padding: 10px 16px; border-radius: 12px; font: inherit; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; }
+    .move-notice-actions a { border: 1px solid var(--accent-color); background: var(--accent-color); color: #ffffff; }
+    .move-notice-actions button { border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); }
+  </style>
+  <dialog class="move-notice" id="moveNotice" aria-labelledby="moveNoticeTitle">
+    <h2 id="moveNoticeTitle">🚀 新版即時互動白板已經推出</h2>
+    <p>您現在使用的是舊版。建議改用新版，有更多、更完整的互動工具，課堂體驗也更好。</p>
+    <ul>
+      <li><strong>老師</strong>：舊版的班級與資料不會自動移到新版，請在新版重新建立班級。</li>
+      <li><strong>同學</strong>：如果老師請您用這個網址上課，請選「繼續使用舊版」。</li>
+    </ul>
+    <div class="move-notice-actions">
+      <a href="https://harmonica80.github.io/interactive-whiteboard-2026-1/">前往新版</a>
+      <button type="button" id="moveNoticeStay">繼續使用舊版</button>
+    </div>
+  </dialog>
+  <script>
+    (function () {
+      var key = 'move_notice_seen';
+      var notice = document.getElementById('moveNotice');
+      try { if (sessionStorage.getItem(key)) return; } catch (e) {}
+      if (window.top !== window || !notice.showModal) return;
+      notice.addEventListener('close', function () {
+        try { sessionStorage.setItem(key, '1'); } catch (e) {}
+      });
+      document.getElementById('moveNoticeStay').addEventListener('click', function () { notice.close(); });
+      notice.showModal();
+    })();
+  </script>
 </body>
 </html>
